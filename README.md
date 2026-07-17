@@ -66,6 +66,19 @@ stdioを使う場合だけ、明示的に指定します。
 go run . serve --stdin
 ```
 
+## Docker
+
+Dockerイメージのビルドとコンテナ操作にはmiseタスクを利用できます。
+
+```bash
+mise run docker:build
+mise run docker:run
+mise run docker:stop
+mise run docker:rm
+```
+
+デフォルトのイメージ名とコンテナ名は `uec-syllabus-mcp`、公開ポートは `8080` です。`IMAGE_NAME`、`CONTAINER_NAME`、`HOST_PORT`、`CONTAINER_PORT` で上書きできます。`.env` が存在する場合、`docker:run` が自動的に読み込みます。
+
 ## Configuration
 
 | 環境変数 | デフォルト | 説明 |
